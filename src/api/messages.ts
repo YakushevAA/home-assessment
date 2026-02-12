@@ -27,10 +27,10 @@ export async function fetchMessages(
   return response.json();
 }
 
-export async function sendMessages(
+export async function sendMessage(
   params?: SendMessageParams
-): Promise<Message[]> {
-  const url = new URL(`${API_URL}/send-messages`);
+): Promise<Message> {
+  const url = new URL(`${API_URL}/messages`);
 
   const response = await fetch(url.toString(), { headers, method: "POST", body: JSON.stringify(params) });
   if (!response.ok) {
