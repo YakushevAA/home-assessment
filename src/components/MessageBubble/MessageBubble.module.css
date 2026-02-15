@@ -41,3 +41,9 @@
 .own .date {
   text-align: right;
 }
+
+@media (max-width: 480px) {
+  .bubble {
+    max-width: 80%;
+  }
+}

@@ -7,3 +7,9 @@
   background-image: url("/body-bg.png");
   background-repeat: repeat;
 }
+
+@media (max-width: 480px) {
+  .list {
+    padding: 16px;
+  }
+}

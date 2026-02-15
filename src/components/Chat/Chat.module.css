@@ -66,3 +66,15 @@
 .welcomeButton:hover {
   background-color: #1976d2;
 }
+
+@media (max-width: 480px) {
+  .welcomeForm {
+    padding: 24px;
+    margin: 16px;
+  }
+
+  .welcomeInput {
+    width: 100%;
+    max-width: 260px;
+  }
+}
