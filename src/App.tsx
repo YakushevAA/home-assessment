@@ -1,5 +1,7 @@
+import { Chat } from "./components/Chat/Chat";
+
 function App() {
-  return <div>Chat App</div>;
+  return <Chat />;
 }
 
 export default App;

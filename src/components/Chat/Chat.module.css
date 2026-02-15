@@ -1,0 +1,68 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  font-size: 18px;
+  color: #666;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  background-image: url("/body-bg.png");
+  background-repeat: repeat;
+}
+
+.welcomeForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.welcomeForm h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.welcomeInput {
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  outline: none;
+  width: 250px;
+}
+
+.welcomeInput:focus {
+  border-color: #2196f3;
+}
+
+.welcomeButton {
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background-color: #2196f3;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.welcomeButton:hover {
+  background-color: #1976d2;
+}
