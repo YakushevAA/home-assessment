@@ -16,7 +16,11 @@ export function MessageList({ messages, currentUser }: MessageListProps) {
   }, [messages]);
 
   return (
-    <main className={styles.list} aria-label="Chat messages">
+    <main
+      className={styles.list}
+      aria-label="Chat messages"
+      aria-live="polite"
+    >
       {messages.map((msg) => (
         <MessageBubble
           key={msg._id}

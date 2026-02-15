@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { Message } from "../../types";
 import { formatDate } from "../../utils/formatDate";
 import styles from "./MessageBubble.module.css";
@@ -7,7 +8,10 @@ interface MessageBubbleProps {
   isOwnMessage: boolean;
 }
 
-export function MessageBubble({ message, isOwnMessage }: MessageBubbleProps) {
+export const MessageBubble = memo(function MessageBubble({
+  message,
+  isOwnMessage,
+}: MessageBubbleProps) {
   return (
     <article
       className={`${styles.bubble} ${isOwnMessage ? styles.own : styles.other}`}
@@ -19,4 +23,4 @@ export function MessageBubble({ message, isOwnMessage }: MessageBubbleProps) {
       </time>
     </article>
   );
-}
+});

@@ -7,6 +7,8 @@ export function useMessages() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
   useEffect(() => {
     fetchMessages()
@@ -38,9 +40,17 @@ export function useMessages() {
   }, [messages]);
 
   const send = useCallback(async (text: string, author: string) => {
-    const saved = await sendMessage({ message: text, author });
-    setMessages((prev) => [...prev, saved]);
+    setSendError(null);
+    setSending(true);
+    try {
+      const saved = await sendMessage({ message: text, author });
+      setMessages((prev) => [...prev, saved]);
+    } catch (err) {
+      setSendError(err instanceof Error ? err.message : "Failed to send message");
+    } finally {
+      setSending(false);
+    }
   }, []);
 
-  return { messages, loading, error, send };
+  return { messages, loading, error, send, sending, sendError };
 }

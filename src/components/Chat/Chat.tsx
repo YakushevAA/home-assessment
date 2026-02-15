@@ -10,7 +10,7 @@ export function Chat() {
   const [username, setUsername] = useState<string>(() => {
     return localStorage.getItem(STORAGE_KEY) || "";
   });
-  const { messages, loading, error, send } = useMessages();
+  const { messages, loading, error, send, sending, sendError } = useMessages();
 
   const handleSetUsername: SubmitEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
@@ -58,7 +58,12 @@ export function Chat() {
   return (
     <div className={styles.container}>
       <MessageList messages={messages} currentUser={username} />
-      <MessageInput onSend={handleSend} disabled={false} />
+      {sendError && (
+        <div className={styles.sendError} role="alert">
+          {sendError}
+        </div>
+      )}
+      <MessageInput onSend={handleSend} disabled={sending} />
     </div>
   );
 }

@@ -4,6 +4,14 @@
   height: 100dvh;
 }
 
+.sendError {
+  flex-shrink: 0;
+  padding: 8px 24px;
+  font-size: 14px;
+  color: #b71c1c;
+  background-color: #ffebee;
+}
+
 .status {
   display: flex;
   align-items: center;
